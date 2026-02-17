@@ -1,0 +1,95 @@
+{
+  "name": "bt-servant",
+  "displayName": "BT Servant",
+  "description": "BT Servant chat interface for Codex Translation Editor",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:bt-servant.chatView"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "btServant",
+          "title": "BT Servant",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "btServant": [
+        {
+          "type": "webview",
+          "id": "bt-servant.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bt-servant.setApiKey",
+        "title": "BT Servant: Set API Key"
+      },
+      {
+        "command": "bt-servant.clearHistory",
+        "title": "BT Servant: Clear Chat History"
+      },
+      {
+        "command": "bt-servant.mergeSessions",
+        "title": "BT Servant: Merge Sessions from File"
+      },
+      {
+        "command": "bt-servant.exportSessions",
+        "title": "BT Servant: Export Sessions"
+      }
+    ],
+    "configuration": {
+      "title": "BT Servant",
+      "properties": {
+        "bt-servant.baseUrl": {
+          "type": "string",
+          "default": "https://api.btservant.ai",
+          "description": "Base URL for the BT Servant API"
+        },
+        "bt-servant.clientId": {
+          "type": "string",
+          "default": "vscode-extension",
+          "description": "Client ID sent with each API request"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "@types/mocha": "^10.0.3",
+    "@types/node": "18.x",
+    "@typescript-eslint/eslint-plugin": "^6.9.0",
+    "@typescript-eslint/parser": "^6.9.0",
+    "eslint": "^8.52.0",
+    "glob": "^10.3.10",
+    "mocha": "^10.2.0",
+    "typescript": "^5.2.2",
+    "ts-loader": "^9.5.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "@vscode/test-electron": "^2.3.6"
+  }
+}
